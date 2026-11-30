@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pydantic
+pymongo>=4.20.2,<5.0
+python-dotenv
+pytest
