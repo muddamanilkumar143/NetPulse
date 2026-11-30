@@ -25,6 +25,8 @@ uvicorn app.main:app --reload
 
 Open http://127.0.0.1:8000/docs for the API. Startup creates the device and
 alert collection indexes, including a unique index on `device_id`.
+The backend allows browser requests from the React development server at
+`http://localhost:5173` and `http://127.0.0.1:5173`.
 
 ## Endpoints
 
