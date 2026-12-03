@@ -1,10 +1,15 @@
 import os
+import sys
+from pathlib import Path
 
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+LAB_DIRECTORY = Path(__file__).resolve().parent
+sys.path.insert(0, str(LAB_DIRECTORY))
 
 from fastapi_sqlalchemy_lab import AlertEvent, Base, app, get_db
 

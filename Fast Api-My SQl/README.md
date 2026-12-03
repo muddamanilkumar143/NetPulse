@@ -5,7 +5,7 @@ This lab demonstrates FastAPI with SQLAlchemy 2.0 async sessions.
 ## Verify prerequisites
 
 ```bash
-cd /home/anmuddam615/NetPulse
+cd "$(git rev-parse --show-toplevel)"
 source .venv/bin/activate
 cd "Fast Api-My SQl"
 python -m pip install -r requirements.txt
@@ -38,7 +38,7 @@ The tests use an isolated SQLite database by default. Set `TEST_DATABASE_URL` to
 ## Run MySQL with Docker
 
 ```bash
-cd /home/anmuddam615/NetPulse/'Fast Api-My SQl'
+cd "$(git rev-parse --show-toplevel)/Fast Api-My SQl"
 docker compose up -d
 
 export DATABASE_URL="mysql+aiomysql://netpulse_user:netpulse_pass@127.0.0.1:3306/netpulse_db?charset=utf8mb4"

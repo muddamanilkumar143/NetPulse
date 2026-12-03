@@ -29,7 +29,7 @@ Fast Api-My SQl/
 ## Environment Setup
 
 ```bash
-cd /home/anmuddam615/NetPulse
+cd "$(git rev-parse --show-toplevel)"
 source .venv/bin/activate
 cd "Fast Api-My SQl"
 python -m pip install -r requirements.txt
@@ -40,7 +40,7 @@ python -m pip install -r requirements.txt
 SQLite requires no external database server:
 
 ```bash
-cd /home/anmuddam615/NetPulse/"Fast Api-My SQl"
+cd "$(git rev-parse --show-toplevel)/Fast Api-My SQl"
 python -m uvicorn fastapi_sqlalchemy_lab:app --host 127.0.0.1 --port 8000 --reload
 ```
 
@@ -60,7 +60,7 @@ SQLite health output:
 ## Start MySQL with Docker
 
 ```bash
-cd /home/anmuddam615/NetPulse/"Fast Api-My SQl"
+cd "$(git rev-parse --show-toplevel)/Fast Api-My SQl"
 docker compose up -d
 ```
 
@@ -200,7 +200,7 @@ Expected HTTP status:
 ## Run Test Cases
 
 ```bash
-cd /home/anmuddam615/NetPulse
+cd "$(git rev-parse --show-toplevel)"
 source .venv/bin/activate
 cd "Fast Api-My SQl"
 python -m pytest test_fastapi_sqlalchemy.py -v
