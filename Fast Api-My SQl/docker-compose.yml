@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: netpulse-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: netpulse_db
+      MYSQL_USER: netpulse_user
+      MYSQL_PASSWORD: netpulse_pass
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - netpulse_mysql_data:/var/lib/mysql
+
+volumes:
+  netpulse_mysql_data:
