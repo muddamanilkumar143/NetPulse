@@ -39,7 +39,7 @@ alembic upgrade head
 alembic current
 ```
 
-The first migration creates `devices` and `alerts`; the next adds the nullable `location` column. To verify the reversible schema change, run `alembic downgrade -1` followed by `alembic upgrade head`. The API uses MySQL when `NETPULSE_STORAGE=mysql` is set; otherwise it continues to use the in-memory repository.
+The first migration creates `devices` and `alerts`; the next adds the nullable `location` column. To verify the latest reversible schema change, run `alembic downgrade -1` followed by `alembic upgrade head`. The API uses MySQL when `NETPULSE_STORAGE=mysql` is set; otherwise it continues to use the in-memory repository.
 
 To create a later migration after changing the ORM models, use `alembic revision --autogenerate -m "describe schema change"`, review the generated migration, then apply it with `alembic upgrade head`.
 
