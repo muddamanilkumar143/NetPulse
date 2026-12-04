@@ -1,0 +1,24 @@
+=== SCENARIO A: ORCHESTRATION WITH CAB FAILURE (LIFO ROLLBACK) ===
+  [Airline] Booked flight FLT-7D017D (BLR -> GOA, Rs. 6,000)
+  [Hotel] Reserved resort HTL-7D017D in GOA (Rs. 8,000)
+  [Cab] Requesting airport pickup in GOA -> FAILED!
+  [Orchestrator] 'book_cab' failed (No cabs available at Goa airport). Rolling back in LIFO order...
+  [Hotel] Cancelled reservation HTL-7D017D -> Refunded Rs. 8,000
+  [Airline] Cancelled flight FLT-7D017D -> Refunded Rs. 6,000
+  Result -> status=ROLLED_BACK, flight=None, hotel=None, concert=None
+
+=== SCENARIO B: CHOREOGRAPHY WITH CAB FAILURE (EVENT COMPENSATION) ===
+  [Airline] Booked flight FLT-C5150B (BLR -> GOA, Rs. 6,000)
+  [Hotel] Reserved resort HTL-C5150B in GOA (Rs. 8,000)
+  [Cab] Requesting airport pickup in GOA -> FAILED!
+  [Hotel] Cancelled reservation HTL-C5150B -> Refunded Rs. 8,000
+  [Airline] Cancelled flight FLT-C5150B -> Refunded Rs. 6,000
+  Events -> TripRequested -> FlightBooked -> HotelBooked -> CabBookingFailed -> HotelCancelled -> FlightCancelled
+  Result -> flight=None, hotel=None, concert=None
+
+=== SCENARIO C: FULL SUCCESS CROSSING PIVOT CONCERT STEP ===
+  [Airline] Booked flight FLT-42CDD6 (BLR -> GOA, Rs. 6,000)
+  [Hotel] Reserved resort HTL-42CDD6 in GOA (Rs. 8,000)
+  [Cab] Confirmed airport pickup CAB-42CDD6 (Rs. 1,200)
+  [Concert - PIVOT] Issued NON-REFUNDABLE pass VIP-42CDD6 (Rs. 3,500)
+  Result -> status=COMPLETED, flight=FLT-42CDD6, hotel=HTL-42CDD6, cab=CAB-42CDD6, concert=VIP-42CDD6

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <rect width="1000" height="620" fill="#F7F9FC"/>
+  <text x="50" y="55" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">Weekend Trip Saga - Transaction Flow</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="50" y="100" width="170" height="100" rx="10" fill="#E8F1FF" stroke="#3367D6" stroke-width="3"/>
+    <text x="135" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#172033">1. Flight</text>
+    <text x="135" y="170" text-anchor="middle" font-size="16" fill="#4B5568">Compensatable</text>
+
+    <rect x="285" y="100" width="170" height="100" rx="10" fill="#E8F1FF" stroke="#3367D6" stroke-width="3"/>
+    <text x="370" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#172033">2. Hotel</text>
+    <text x="370" y="170" text-anchor="middle" font-size="16" fill="#4B5568">Compensatable</text>
+
+    <rect x="520" y="100" width="170" height="100" rx="10" fill="#E8F1FF" stroke="#3367D6" stroke-width="3"/>
+    <text x="605" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#172033">3. Cab</text>
+    <text x="605" y="170" text-anchor="middle" font-size="16" fill="#4B5568">Compensatable</text>
+
+    <rect x="755" y="100" width="195" height="100" rx="10" fill="#FFF1E5" stroke="#D97706" stroke-width="3"/>
+    <text x="852" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#172033">4. Concert</text>
+    <text x="852" y="170" text-anchor="middle" font-size="16" fill="#8A4B08">PIVOT - No Refund</text>
+
+    <path d="M220 150 H285 M455 150 H520 M690 150 H755" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="50" y="270" width="900" height="145" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="75" y="310" font-size="20" font-weight="700" fill="#172033">Cab Failure Path</text>
+    <text x="75" y="348" font-size="17" fill="#4B5568">Cancel Cab (none)  -&gt;  Cancel Hotel  -&gt;  Cancel Flight</text>
+    <text x="75" y="382" font-size="17" fill="#4B5568">Rollback uses LIFO orchestration or HotelCancelled / FlightCancelled choreography events.</text>
+
+    <rect x="50" y="445" width="900" height="125" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="75" y="485" font-size="20" font-weight="700" fill="#065F46">Happy Path</text>
+    <text x="75" y="523" font-size="17" fill="#2F4F43">Flight + Hotel + Cab succeed first. The Concert pivot then commits last.</text>
+    <text x="75" y="555" font-size="17" fill="#2F4F43">Idempotency keys prevent duplicate forward or compensation actions.</text>
+  </g>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+  </defs>
+</svg>

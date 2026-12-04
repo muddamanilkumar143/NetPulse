@@ -1,0 +1,13 @@
+Trip Saga unittest suite
+========================
+Ran 6 tests in 0.017s
+
+OK
+
+Covered:
+- Orchestration Cab failure and LIFO rollback
+- Choreography compensation event chain
+- Full success across the pivot
+- Duplicate execution idempotency
+- Non-refundable pivot guard
+- Misplaced pivot behavior

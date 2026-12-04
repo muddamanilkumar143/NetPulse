@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <rect width="1000" height="620" fill="#F7F9FC"/>
+  <text x="50" y="55" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">Weekend Trip Saga - 6 Test Cases</text>
+  <rect x="50" y="80" width="900" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="90" cy="116" r="20" fill="#059669"/>
+  <text x="90" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="white">✓</text>
+  <text x="125" y="123" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#065F46">6 tests passed</text>
+
+  <g font-family="Arial, sans-serif" font-size="17" fill="#26324A">
+    <rect x="50" y="180" width="900" height="58" rx="8" fill="white" stroke="#CBD5E1"/>
+    <text x="75" y="216"><tspan font-weight="700">1.</tspan> Orchestration Cab failure rolls back Flight and Hotel in LIFO order</text>
+
+    <rect x="50" y="250" width="900" height="58" rx="8" fill="white" stroke="#CBD5E1"/>
+    <text x="75" y="286"><tspan font-weight="700">2.</tspan> Full success completes Flight, Hotel, Cab, and Pivot</text>
+
+    <rect x="50" y="320" width="900" height="58" rx="8" fill="white" stroke="#CBD5E1"/>
+    <text x="75" y="356"><tspan font-weight="700">3.</tspan> Duplicate execution reuses cached idempotency results</text>
+
+    <rect x="50" y="390" width="900" height="58" rx="8" fill="white" stroke="#CBD5E1"/>
+    <text x="75" y="426"><tspan font-weight="700">4.</tspan> Choreography compensates using the expected event chain</text>
+
+    <rect x="50" y="460" width="900" height="58" rx="8" fill="white" stroke="#CBD5E1"/>
+    <text x="75" y="496"><tspan font-weight="700">5.</tspan> Pivot compensation raises NonRefundablePivotError</text>
+
+    <rect x="50" y="530" width="900" height="58" rx="8" fill="white" stroke="#CBD5E1"/>
+    <text x="75" y="566"><tspan font-weight="700">6.</tspan> Misplaced pivot demonstrates an unrecoverable concert commit</text>
+  </g>
+</svg>
