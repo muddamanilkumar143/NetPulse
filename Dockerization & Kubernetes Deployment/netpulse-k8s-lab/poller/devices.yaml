@@ -1,0 +1,10 @@
+devices: []
+# Add targets after configuring SNMPv3 credentials in your local environment.
+# Example:
+# devices:
+#   - device_id: RTR-101
+#     name: Branch Router
+#     host: 192.0.2.10
+#     port: 161
+#     device_type: router
+#     location: Branch office

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poller
+  namespace: netpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poller
+  template:
+    metadata:
+      labels:
+        app: poller
+    spec:
+      containers:
+        - name: poller
+          image: netpulse-poller:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: API_URL
+              value: http://backend:8000
+            - name: DEVICES_FILE
+              value: /etc/netpulse/devices.yaml
+            - name: POLL_INTERVAL_SECONDS
+              value: "60"
+            - name: SNMPV3_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: netpulse-secrets
+                  key: SNMPV3_USERNAME
+            - name: SNMPV3_AUTH_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: netpulse-secrets
+                  key: SNMPV3_AUTH_KEY
+            - name: SNMPV3_PRIV_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: netpulse-secrets
+                  key: SNMPV3_PRIV_KEY
+          volumeMounts:
+            - name: poller-config
+              mountPath: /etc/netpulse
+              readOnly: true
+      volumes:
+        - name: poller-config
+          configMap:
+            name: netpulse-poller-config

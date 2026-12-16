@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: netpulse
+      POSTGRES_USER: netpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-netpulse-local}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netpulse -d netpulse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://netpulse:${POSTGRES_PASSWORD:-netpulse-local}@postgres:5432/netpulse
+      AI_EXPLAINER_URL: ${AI_EXPLAINER_URL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  poller:
+    build: ./poller
+    environment:
+      API_URL: http://backend:8000
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-60}
+      DEVICES_FILE: /etc/netpulse/devices.yaml
+      SNMPV3_USERNAME: ${SNMPV3_USERNAME:-}
+      SNMPV3_AUTH_KEY: ${SNMPV3_AUTH_KEY:-}
+      SNMPV3_PRIV_KEY: ${SNMPV3_PRIV_KEY:-}
+    volumes:
+      - ./poller/devices.yaml:/etc/netpulse/devices.yaml:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
