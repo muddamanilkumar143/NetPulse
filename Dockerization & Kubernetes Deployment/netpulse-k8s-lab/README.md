@@ -2,6 +2,12 @@
 
 This standalone lab packages the FastAPI/PostgreSQL API, React/Vite dashboard, and SNMPv3 poller as separate images. Nginx serves the frontend and proxies `/api/*` to the backend with the `/api/` prefix removed.
 
+## Dashboard Preview
+
+The screenshot below shows the sample dashboard output with three devices and three recent alerts.
+
+![NetPulse dashboard showing device inventory and recent alerts](dashboard.png)
+
 ## Docker Compose
 
 From this directory:
